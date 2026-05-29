@@ -1,0 +1,43 @@
+{
+  "generatedAt": "2026-05-28T13:00:00Z",
+  "environment": {
+    "domain": "faris.local",
+    "collectorServer": "DC01",
+    "monitoredComputers": [
+      "DC01",
+      "CLIENT01",
+      "CLIENT02"
+    ],
+    "source": "Windows Lab - Live Simulation",
+    "dataMode": "live"
+  },
+  "metrics": {
+    "failedLogonsLastWindow": 3,
+    "lockedAccountsLastWindow": 1,
+    "serviceFailuresLastWindow": 0,
+    "gpoIssuesLastWindow": 1,
+    "defenderAlertsLastWindow": 2,
+    "sysmonEventsLastWindow": 55
+  },
+  "alerts": [
+    { "severity": "medium", "message": "Flere mislykkede pålogginger" }
+  ],
+  "serverStatus": [
+    { "computer": "DC01", "service": "WinRM", "status": "Running" }
+  ],
+  "machineActivity": [],
+  "recentEvents": [
+    {
+      "timeCreated": "2026-05-27T10:15:00",
+      "machine": "CLIENT01",
+      "id": 4625,
+      "message": "Failed login attempt"
+    },
+    {
+      "timeCreated": "2026-05-27T10:20:00",
+      "machine": "DC01",
+      "id": 4634,
+      "message": "Account logged off"
+    }
+  ]
+}

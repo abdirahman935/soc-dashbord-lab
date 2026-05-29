@@ -1,0 +1,132 @@
+🔐 1. SECURITY SCORE
+
+📍 FINN i original: function calculateSecurityScore(metrics = {}) {
+
+  let score = 100;
+
+  score -= (metrics.failedLogonsLastWindow || 0) * 5;
+
+  score -= (metrics.defenderAlertsLastWindow || 0) * 10;
+
+  score -= (metrics.gpoIssuesLastWindow || 0) * 4;
+
+  score -= (metrics.serviceFailuresLastWindow || 0) * 6;
+
+  if (score < 0) score = 0;
+
+  if (score > 100) score = 100;
+
+  return Math.round(score);
+
+}
+ 
+BYTT TIL (NY): function calculateSecurityScore(metrics = {}) {
+
+  let score = 100;
+
+  score -= Math.min((metrics.failedLogonsLastWindow || 0) * 4, 30);
+
+  score -= Math.min((metrics.defenderAlertsLastWindow || 0) * 12, 40);
+
+  score -= Math.min((metrics.gpoIssuesLastWindow || 0) * 3, 25);
+
+  score -= Math.min((metrics.serviceFailuresLastWindow || 0) * 5, 30);
+
+  if (score < 0) score = 0;
+
+  if (score > 100) score = 100;
+
+  return Math.round(score);
+
+}
+ 
+🚨 2. ALARM SYSTEM
+
+📍 FINN: if ((m.failedLogonsLastWindow || 0) > 5)
+ 
+✅ BYTT TIL: if ((m.failedLogonsLastWindow || 0) > 3)
+ 
+📍 (valgfritt men anbefalt)
+
+Samme funksjon, behold: if ((m.defenderAlertsLastWindow || 0) > 0)
+ 
+📊 3. MINI GRAPH FIX
+
+📍 FINN: const securityTrend = [
+
+  payload.metrics?.failedLogonsLastWindow || 0,
+
+  payload.metrics?.defenderAlertsLastWindow || 0,
+
+  payload.metrics?.gpoIssuesLastWindow || 0,
+
+  payload.metrics?.serviceFailuresLastWindow || 0,
+
+  payload.metrics?.sysmonEventsLastWindow || 1,
+
+];
+ 
+ENDRE BARE SISTE LINJE
+ORIGINAL: payload.metrics?.sysmonEventsLastWindow || 1,
+ 
+NY: Math.min(payload.metrics?.sysmonEventsLastWindow || 0, 10),
+ 
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+ const displayDomain = liveData ? environment.domain : "Windows Server-lab";
+
+ under:
+
+ //  MINI GRAPH DATA
+const securityTrend = [
+  payload.metrics?.failedLogonsLastWindow || 0,
+  payload.metrics?.defenderAlertsLastWindow || 0,
+  payload.metrics?.gpoIssuesLastWindow || 0,
+  payload.metrics?.serviceFailuresLastWindow || 0,
+  Math.min(payload.metrics?.sysmonEventsLastWindow || 0, 10),
+];
+
+
+
+<section className="summary-grid">
+
+under:
+
+<section className="panel">
+  <h2>Mini Security Graph</h2>
+
+  <div style={{ display: "flex", alignItems: "flex-end", gap: "8px", height: "100px" }}>
+    {securityTrend.map((value, i) => (
+      <div
+        key={i}
+        style={{
+          width: "20px",
+          height: `${value * 8}px`,
+          background: value > 5 ? "red" : value > 2 ? "orange" : "green",
+          borderRadius: "4px"
+        }}
+      />
+    ))}
+  </div>
+
+  <p style={{ fontSize: "12px", opacity: 0.7 }}>
+    Viser aktivitet fra sikkerhetssystemet
+  </p>
+</section>
